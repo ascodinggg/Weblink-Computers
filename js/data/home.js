@@ -29,12 +29,12 @@ const homeData = {
       [{ text: "Computers for All." }],
       [{ text: "Careers", accent: true }, { text: " for Everyone." }]
     ],
-    text: "Learn from teachers and professionals at 5 branches in Mira-Bhayandar. Job Assistance, lifetime practice and batches that suit students, housewives and seniors.",
+    text: "Learn from professionals teachers at 5 branches in Mira-Bhayandar. Job Assistance, lifetime practice and batches that suit students, housewives and senior citizens.",
     buttons: [
       { label: "Explore Courses", href: "courses.html", style: "primary" },
       { label: "Find a Branch", href: "branches.html", style: "ghost" }
     ],
-    heroImage: "",   /* put a photo path here to replace the tech scene */
+    // heroImage: "",   /* put a photo path here to replace the tech scene */
     scene: {
       codeWindow: {
         lines: [

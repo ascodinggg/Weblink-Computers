@@ -33,10 +33,10 @@ const siteConfig = {
 
   /* ---- Contact ---- */
   contact: {
-    phoneDisplay: "+91 9004111076",
-    phoneLink: "+919004111076",
-    whatsappNumber: "919004111076",
-    email: "abhi.the.coder14@gmail.com",
+    phoneDisplay: "+91 7045270394",
+    phoneLink: "+917045270394",
+    whatsappNumber: "917045270394",
+    email: "weblinkcomp@gmail.com",
     workingHoursLabel: "Working Hours",
     workingHours: "9:00 AM – 9:00 PM"
   },

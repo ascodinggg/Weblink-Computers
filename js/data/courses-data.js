@@ -41,7 +41,7 @@ const coursesData = {
     { id: 2, label: "Accounting", slug: "accounting" },
     { id: 3, label: "Web & Marketing", slug: "web-and-marketing" },
     { id: 4, label: "Programming & Data", slug: "programming-and-data" },
-    { id: 5, label: "Design", slug: "design" },
+    { id: 5, label: "Graphic Designing", slug: "design" },
     { id: 6, label: "Hardware & Networking", slug: "hardware-and-networking" },
     { id: 7, label: "Academic", slug: "academic" }
   ],
