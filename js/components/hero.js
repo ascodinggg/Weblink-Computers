@@ -34,8 +34,8 @@ const hero = {
   buildScene(scene) {
     return dom.create("div", { class: "scene", "aria-hidden": "true" }, [
       hero.buildWindow("sceneCode", dom.create("div", { class: "sceneCodeBody" },
-        scene.codeWindow.lines.map((line) => dom.create("div", { class: "sceneCodeLine" }, hero.codeParts(line))))),
-      hero.buildWindow("sceneLedger", hero.buildLedger(scene.ledger)),
+        scene.codeWindow.lines.map((line) => dom.create("div", { class: "sceneCodeLine" }, hero.codeParts(line)))), scene.codeWindow.title),
+      hero.buildWindow("sceneLedger", hero.buildLedger(scene.ledger), scene.ledger.title),
       scene.cards.map((card, index) => hero.buildCard(card, index + 1)),
       scene.icons.map((item, index) =>
         dom.create("span", { class: "sceneIcon sceneIcon" + (index + 1) + " tone" + hero.cap(item.tone), text: item.icon }))
@@ -58,12 +58,14 @@ const hero = {
     return word.charAt(0).toUpperCase() + word.slice(1);
   },
 
-  buildWindow(className, body) {
+  /* A window frame: three colour circles, then the course name (title), then the content. */
+  buildWindow(className, body, title) {
     return dom.create("div", { class: "sceneWindow " + className }, [
       dom.create("div", { class: "sceneWindowBar" }, [
         dom.create("i", { class: "sceneDot sceneDotRed" }),
         dom.create("i", { class: "sceneDot sceneDotYellow" }),
-        dom.create("i", { class: "sceneDot sceneDotGreen" })
+        dom.create("i", { class: "sceneDot sceneDotGreen" }),
+        title ? dom.create("span", { class: "sceneWindowTitle", text: title }) : null
       ]),
       body
     ]);

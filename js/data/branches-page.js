@@ -2,7 +2,7 @@
    branches-page.js (data)  -  Weblink Computers  (branches.html)
    Texts of the Branches page. The branches themselves (name, address, phones, own WhatsApp number,
    map search) are in branches.js; working hours come from config.js.
-   Templates: {branchCount}, {workingHours}, {branchName}.
+   Templates: {branchCount}, {workingHours}, {branchName}, {count}.
    Global: branchesPageData
    ========================================================================== */
 
@@ -25,14 +25,23 @@ const branchesPageData = {
     ],
     /* stat tiles. type: branchCount | areaCount (counts the branches of that area) | text */
     stats: [
-      { id: 1, type: "branchCount", label: "Branches" },
-      { id: 2, type: "areaCount", area: "Bhayandar West", label: "Bhayandar West" },
-      { id: 3, type: "areaCount", area: "Bhayandar East", label: "Bhayandar East" },
-      { id: 4, type: "text", value: "9 – 9", label: "Open daily" }
+      // { id: 1, type: "branchCount", label: "Branches" },
+      // { id: 2, type: "areaCount", area: "Bhayandar West", label: "Bhayandar West" },
+      // { id: 3, type: "areaCount", area: "Bhayandar East", label: "Bhayandar East" },
+      // { id: 4, type: "text", value: "9 – 9", label: "Open daily" }
     ]
   },
 
-  /* ---- One block per branch ---- */
+  /* ---- Branch chart: root -> area -> branch chips. Click a chip: its details show below. ---- */
+  chart: {
+    ariaLabel: "Choose a branch",
+    hint: "Tap a branch to see its address, phone and map",
+    rootLabel: "Branches",              /* shown after the number of branches */
+    groupLabel: "{count} branches",
+    detailLabel: "Details of {branchName}"
+  },
+
+  /* ---- Details of the chosen branch (the main branch shows first) ---- */
   blocks: {
     mainBranchId: 1,
     mainBadge: "MAIN BRANCH",

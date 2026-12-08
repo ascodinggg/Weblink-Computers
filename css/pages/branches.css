@@ -4,5 +4,4 @@
    ========================================================================== */
 
 .branchesBody { padding-bottom: var(--sectionPaddingY); }
-.jumpBar { margin-bottom: 2rem; }
 .branchesPage .morePanel { margin-top: var(--space2xl); }

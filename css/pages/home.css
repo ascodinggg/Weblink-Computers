@@ -13,6 +13,7 @@
   --sceneCodeKeyword: #FF7A7E;
   --sceneCodeString: #7EE0A2;
   --sceneCodeTag: #8FB0FF;
+  --sceneWindowTitle: #AFC0F0;          /* course name in the window bar */
   --sceneDotRed: #FF5F57;
   --sceneDotYellow: #FEBC2E;
   --sceneDotGreen: #28C840;
@@ -203,12 +204,14 @@
 
 .sceneWindowBar {
   display: flex;
+  align-items: center;
   gap: 0.375rem;
   padding: 0.625rem 0.75rem;
   background: var(--sceneWindowBar);
 }
 
-.sceneDot { width: 0.625rem; height: 0.625rem; border-radius: 50%; }
+.sceneDot { flex: 0 0 auto; width: 0.625rem; height: 0.625rem; border-radius: 50%; }
+.sceneWindowTitle { min-width: 0; margin-left: 0.5rem; overflow: hidden; color: var(--sceneWindowTitle); font-size: 0.75rem; font-weight: var(--fontWeightBold); line-height: 1; white-space: nowrap; text-overflow: ellipsis; }
 .sceneDotRed { background: var(--sceneDotRed); }
 .sceneDotYellow { background: var(--sceneDotYellow); }
 .sceneDotGreen { background: var(--sceneDotGreen); }

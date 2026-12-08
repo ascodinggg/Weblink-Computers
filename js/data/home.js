@@ -37,6 +37,7 @@ const homeData = {
     // heroImage: "",   /* put a photo path here to replace the tech scene */
     scene: {
       codeWindow: {
+        title: "Coding with AI",
         lines: [
           { kind: "comment", text: "<!-- Web Designing -->" },
           { kind: "tag", text: "<h1>", after: "Hello World", afterTag: "</h1>" },
@@ -45,6 +46,7 @@ const homeData = {
         ]
       },
       ledger: {
+        title: "Advance Excel & Tally with AI",
         headers: ["Ledger", "Dr", "Cr"],
         rows: [
           ["Sales", "", "48,200"],

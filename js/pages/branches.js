@@ -1,6 +1,6 @@
 /* ==========================================================================
    branches.js (page)  -  Weblink Computers  (branches.html)
-   Banner, branch chips (jump to a branch), one block per branch (details + own map), help panel.
+   Banner, branch chart (click a chip), ONE details block (address, phones, own map) that changes with the chip, help panel.
    Data: branchesPageData (data/branches-page.js), branchesData (data/branches.js).
    Global: branchesPage
    ========================================================================== */
@@ -25,13 +25,51 @@ const branchesPage = {
   },
 
   /* Chips that scroll to a branch. */
-  buildJumpBar() {
-    const bar = dom.create("div", { class: "chipRow jumpBar", role: "group" });
-    dom.append(bar, branchesData.map((branch) => dom.link("#branch" + branch.id, {
-      class: "chip", text: branch.shortName,
-      on: { click: () => dom.findAll(".chip", bar).forEach((chip) => chip.classList.toggle("isActive", chip.getAttribute("href") === "#branch" + branch.id)) }
-    })));
-    return bar;
+  // buildJumpBar() {
+  //   const bar = dom.create("div", { class: "chipRow jumpBar", role: "group" });
+  //   dom.append(bar, branchesData.map((branch) => dom.link("#branch" + branch.id, {
+  //     class: "chip", text: branch.shortName,
+  //     on: { click: () => dom.findAll(".chip", bar).forEach((chip) => chip.classList.toggle("isActive", chip.getAttribute("href") === "#branch" + branch.id)) }
+  //   })));
+  //   return bar;
+  // },
+
+  /* Branch chart (area -> branch chips) with ONE details block under it. A chip click swaps the block;
+     the main branch shows first, or the branch in ?branch=<number> of the address. */
+  buildChooser() {
+    const blocks = branchesPageData.blocks;
+    const chartData = branchesPageData.chart;
+    const detail = dom.create("div", { class: "branchDetail", "aria-live": "polite" });
+    let current = null;
+
+    const startId = () => {
+      const wanted = router.param("branch");
+      const found = /^\d+$/.test(wanted || "") ? dom.byId(branchesData, Number(wanted)) : null;
+      return found ? found.id : blocks.mainBranchId;
+    };
+
+    const fill = (branch) => {
+      dom.mount(detail, branchCard.buildBlock(branch, blocks, branchesData.indexOf(branch), branch.id === blocks.mainBranchId));
+      detail.setAttribute("aria-label", dom.fill(chartData.detailLabel, { branchName: branch.shortName }));
+    };
+
+    const chart = branchChart.build(branchesData, chartData, (branch) => {
+      if (branch.id === current) return;
+      current = branch.id;
+      chart.select(branch.id);
+      window.history.replaceState(null, "", router.currentPage() + (branch.id === blocks.mainBranchId ? "" : "?branch=" + branch.id));
+      detail.classList.add("isSwitching");                   /* fade out, swap, fade in */
+      window.setTimeout(() => { fill(branch); detail.classList.remove("isSwitching"); }, 200);
+    });
+
+    current = startId();
+    chart.select(current);
+    fill(dom.byId(branchesData, current));
+
+    return [
+      dom.create("div", { class: "chartBox" }, [dom.create("p", { class: "chartHint", text: chartData.hint }), chart.element]),
+      detail
+    ];
   },
 
   buildHelp() {
@@ -47,15 +85,15 @@ const branchesPage = {
   },
 
   render() {
-    const blocks = branchesPageData.blocks;
     router.setTitle(branchesPageData.pageTitle);
     siteNav.render();
     dom.mount("pageContent", dom.create("div", { class: "branchesPage" }, [
       pageBanner.build(branchesPage.bannerData()),
       dom.create("section", { class: "section branchesBody" }, dom.create("div", { class: "container" }, [
-        branchesPage.buildJumpBar(),
-        dom.create("div", { class: "branchList" }, branchesData.map((branch, index) =>
-          branchCard.buildBlock(branch, blocks, index, branch.id === blocks.mainBranchId))),
+        // branchesPage.buildJumpBar(),
+        // dom.create("div", { class: "branchList" }, branchesData.map((branch, index) =>
+        //   branchCard.buildBlock(branch, blocks, index, branch.id === blocks.mainBranchId))),
+        branchesPage.buildChooser(),
         branchesPage.buildHelp()
       ]))
     ]));

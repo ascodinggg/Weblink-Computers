@@ -35,7 +35,7 @@ const reveal = {
     { selector: ".visitPanel", type: "right" },
     { selector: ".branchHead", type: "up" },
     { selector: ".branchRow > *", type: "up", stagger: true },
-    { selector: ".jumpBar", type: "up" },
+    { selector: ".chartBox", type: "up" },
     { selector: ".storyText", type: "left" },
     { selector: ".storyPhoto", type: "right" },
     { selector: ".numberCard", type: "up", stagger: true },
