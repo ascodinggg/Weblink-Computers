@@ -24,16 +24,6 @@ const branchesPage = {
     });
   },
 
-  /* Chips that scroll to a branch. */
-  // buildJumpBar() {
-  //   const bar = dom.create("div", { class: "chipRow jumpBar", role: "group" });
-  //   dom.append(bar, branchesData.map((branch) => dom.link("#branch" + branch.id, {
-  //     class: "chip", text: branch.shortName,
-  //     on: { click: () => dom.findAll(".chip", bar).forEach((chip) => chip.classList.toggle("isActive", chip.getAttribute("href") === "#branch" + branch.id)) }
-  //   })));
-  //   return bar;
-  // },
-
   /* Branch chart (area -> branch chips) with ONE details block under it. A chip click swaps the block;
      the main branch shows first, or the branch in ?branch=<number> of the address. */
   buildChooser() {
@@ -90,9 +80,6 @@ const branchesPage = {
     dom.mount("pageContent", dom.create("div", { class: "branchesPage" }, [
       pageBanner.build(branchesPage.bannerData()),
       dom.create("section", { class: "section branchesBody" }, dom.create("div", { class: "container" }, [
-        // branchesPage.buildJumpBar(),
-        // dom.create("div", { class: "branchList" }, branchesData.map((branch, index) =>
-        //   branchCard.buildBlock(branch, blocks, index, branch.id === blocks.mainBranchId))),
         branchesPage.buildChooser(),
         branchesPage.buildHelp()
       ]))

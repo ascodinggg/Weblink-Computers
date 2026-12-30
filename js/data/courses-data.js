@@ -11,8 +11,10 @@
      name         display name
      slug         URL name (lowercase, hyphens): course.html?course=<slug>  (unique; ids stay numbers)
      categories   ARRAY of numeric category ids (a course can belong to several)
-     icon         emoji icon for now (replace by image path in "image" when course images exist)
-     image        optional image path ("" = show the icon tile)
+     icon         emoji icon (no longer shown on the course card; kept for other uses)
+     image        course photo shown on the card: "assets/images/courses/<slug>.jpg"
+                  (see assets/images/courses/PHOTO-LIST.md). Until the file is added, the card shows
+                  a neutral tile with the logo.
      description  1-2 lines for the card
      fee          { amount, oldAmount }  | null = show "Contact for fees"
                   oldAmount present -> struck-through price + offer badge
@@ -50,150 +52,150 @@ const coursesData = {
   courses: [
     /* ===== Popular courses (Home shows these 12, in this order) ===== */
     {
-      id: 1, name: "MS-CIT", slug: "ms-cit", categories: [1], icon: "💻", image: "",
+      id: 1, name: "MS-CIT", slug: "ms-cit", categories: [1], icon: "💻", image: "assets/images/courses/ms-cit.jpg",
       description: "Govt. recognised Maharashtra State certificate in IT. Valid for government employment.",
       fee: { amount: 6000 }, badge: "govtCertified", popular: true
     },
     {
-      id: 2, name: "Basic Computer & Internet", slug: "basic-computer-and-internet", categories: [1], icon: "🖥️", image: "",
+      id: 2, name: "Basic Computer & Internet", slug: "basic-computer-and-internet", categories: [1], icon: "🖥️", image: "assets/images/courses/basic-computer-and-internet.jpg",
       description: "Typing, Windows, Word, Excel, PowerPoint & Internet. Covers all MS-CIT topics (no govt. certificate).",
       fee: { amount: 4000, oldAmount: 8000 }, badge: "", popular: true
     },
     {
-      id: 3, name: "Advance Excel", slug: "advance-excel", categories: [1, 2], icon: "📊", image: "",
+      id: 3, name: "Advance Excel", slug: "advance-excel", categories: [1, 2], icon: "📊", image: "assets/images/courses/advance-excel.jpg",
       description: "Pivot tables, MIS reports, lookup functions, data validation & more.",
       fee: { amount: 6000, oldAmount: 12000 }, badge: "", popular: true
     },
     {
-      id: 4, name: "Tally Prime with GST", slug: "tally-prime-with-gst", categories: [2], icon: "📒", image: "",
+      id: 4, name: "Tally Prime with GST", slug: "tally-prime-with-gst", categories: [2], icon: "📒", image: "assets/images/courses/tally-prime-with-gst.jpg",
       description: "Basic accounting, vouchers, trial balance, profit & loss, balance sheet and GST.",
       fee: { amount: 5000, oldAmount: 10000 }, badge: "", popular: true
     },
     {
-      id: 5, name: "Advanced Tally Prime with GST", slug: "advanced-tally-prime-with-gst", categories: [2], icon: "🧾", image: "",
+      id: 5, name: "Advanced Tally Prime with GST", slug: "advanced-tally-prime-with-gst", categories: [2], icon: "🧾", image: "assets/images/courses/advanced-tally-prime-with-gst.jpg",
       description: "26 modules: GST returns, TDS, e-way bill, MIS reports, inventory & more.",
       fee: { amount: 10000, oldAmount: 20000 }, badge: "", popular: true
     },
     {
-      id: 6, name: "Web Designing", slug: "web-designing", categories: [3], icon: "🌐", image: "",
+      id: 6, name: "Web Designing", slug: "web-designing", categories: [3], icon: "🌐", image: "assets/images/courses/web-designing.jpg",
       description: "HTML, CSS, JavaScript, WordPress, web hosting with domain name & projects.",
       fee: { amount: 7000, oldAmount: 14000 }, badge: "", popular: true
     },
     {
-      id: 7, name: "D.T.P.", slug: "dtp", categories: [5], icon: "🎨", image: "",
+      id: 7, name: "Desktop Publishing", slug: "dtp", categories: [5], icon: "🎨", image: "assets/images/courses/dtp.jpg",
       description: "Corel Draw, Photoshop and InDesign with practical projects.",
       fee: { amount: 12000, oldAmount: 24000 }, badge: "", popular: true
     },
     {
-      id: 8, name: "Digital Marketing", slug: "digital-marketing", categories: [3], icon: "📣", image: "",
+      id: 8, name: "Digital Marketing", slug: "digital-marketing", categories: [3], icon: "📣", image: "assets/images/courses/digital-marketing.jpg",
       description: "Canva, SEO, social media, Google Ads, website creation & video editing.",
       fee: { amount: 40000, oldAmount: 80000 }, badge: "", popular: true
     },
     {
-      id: 9, name: "Data Analytics", slug: "data-analytics", categories: [4], icon: "📈", image: "",
+      id: 9, name: "Data Analytics", slug: "data-analytics", categories: [4], icon: "📈", image: "assets/images/courses/data-analytics.jpg",
       description: "Excel, R, Python, Power BI, SQL and Tableau.",
       fee: { amount: 36000, oldAmount: 72000 }, badge: "", popular: true
     },
     {
-      id: 10, name: "Hardware & Networking", slug: "hardware-and-networking", categories: [6], icon: "🛠️", image: "",
+      id: 10, name: "Hardware & Networking", slug: "hardware-and-networking", categories: [6], icon: "🛠️", image: "assets/images/courses/hardware-and-networking.jpg",
       description: "Hardware assembly, installation, troubleshooting & networking. 2 months course + 4 months training.",
       fee: { amount: 20000, oldAmount: 40000 }, badge: "", popular: true
     },
     {
-      id: 11, name: "11th IT / CS", slug: "11th-it-cs", categories: [7], icon: "🎓", image: "",
+      id: 11, name: "11th IT / CS", slug: "11th-it-cs", categories: [7], icon: "🎓", image: "assets/images/courses/11th-it-cs.jpg",
       description: "IT / CS for Arts, Commerce and Science students.",
       fee: null, badge: "", popular: true
     },
     {
-      id: 12, name: "12th IT / CS", slug: "12th-it-cs", categories: [7], icon: "🏫", image: "",
+      id: 12, name: "12th IT / CS", slug: "12th-it-cs", categories: [7], icon: "🏫", image: "assets/images/courses/12th-it-cs.jpg",
       description: "IT / CS for Arts, Commerce and Science students.",
       fee: null, badge: "", popular: true
     },
 
     /* ===== More courses (no printed fee: "Contact for fees") ===== */
     { 
-      id: 13, name: "MS-CIT (Marathi)", slug: "ms-cit-marathi", categories: [1], icon: "💻", image: "",
+      id: 13, name: "MS-CIT (Marathi)", slug: "ms-cit-marathi", categories: [1], icon: "💻", image: "assets/images/courses/ms-cit-marathi.jpg",
       description: "The MS-CIT course taught in Marathi.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 14, name: "C Programming", slug: "c-programming", categories: [4], icon: "🔤", image: "",
+      id: 14, name: "C Programming", slug: "c-programming", categories: [4], icon: "🔤", image: "assets/images/courses/c-programming.jpg",
       description: "Learn C Programming from the basics with practical work.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 15, name: "C++", slug: "cplusplus", categories: [4], icon: "➕", image: "",
+      id: 15, name: "C++", slug: "cplusplus", categories: [4], icon: "➕", image: "assets/images/courses/cplusplus.jpg",
       description: "Learn C++ programming with practical work.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 16, name: "Java", slug: "java", categories: [4], icon: "☕", image: "",
+      id: 16, name: "Java", slug: "java", categories: [4], icon: "☕", image: "assets/images/courses/java.jpg",
       description: "Core Java and Advance Java programming.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 17, name: "Python", slug: "python", categories: [4], icon: "🐍", image: "",
+      id: 17, name: "Python", slug: "python", categories: [4], icon: "🐍", image: "assets/images/courses/python.jpg",
       description: "Python programming from the basics.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 18, name: ".NET", slug: "dotnet", categories: [4], icon: "🧩", image: "", 
+      id: 18, name: ".NET", slug: "dotnet", categories: [4], icon: "🧩", image: "assets/images/courses/dotnet.jpg", 
       description: ".NET application development.",
       fee: null, badge: "", popular: false
 
     },
     {
-      id: 19, name: "SQL", slug: "sql", categories: [4], icon: "🗄️", image: "",
+      id: 19, name: "SQL", slug: "sql", categories: [4], icon: "🗄️", image: "assets/images/courses/sql.jpg",
       description: "Learn SQL databases and queries.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 20, name: "PHP", slug: "php", categories: [4, 3], icon: "🌍", image: "",
+      id: 20, name: "PHP", slug: "php", categories: [4, 3], icon: "🌍", image: "assets/images/courses/php.jpg",
       description: "Build dynamic websites with PHP and MySQL.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 21, name: "Android Development", slug: "android-development", categories: [4], icon: "📱", image: "",
+      id: 21, name: "Android Development", slug: "android-development", categories: [4], icon: "📱", image: "assets/images/courses/android-development.jpg",
       description: "Android app programming.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 22, name: "Full Stack Development", slug: "full-stack-development", categories: [4, 3], icon: "🧱", image: "",
+      id: 22, name: "Full Stack Development", slug: "full-stack-development", categories: [4, 3], icon: "🧱", image: "assets/images/courses/full-stack-development.jpg",
       description: "Software programming with full stack development (6 semesters).",
       fee: null, badge: "", popular: false
     },
     {
-      id: 23, name: "Ethical Hacking", slug: "ethical-hacking", categories: [4], icon: "🛡️", image: "",
+      id: 23, name: "Ethical Hacking", slug: "ethical-hacking", categories: [4], icon: "🛡️", image: "assets/images/courses/ethical-hacking.jpg",
       description: "Certificate course in Ethical Hacking.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 24, name: "Artificial Intelligence", slug: "artificial-intelligence", categories: [4], icon: "🤖", image: "",
+      id: 24, name: "Artificial Intelligence", slug: "artificial-intelligence", categories: [4], icon: "🤖", image: "assets/images/courses/artificial-intelligence.jpg",
       description: "Certificate course in Artificial Intelligence.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 25, name: "Cisco Certification", slug: "cisco-certification", categories: [6], icon: "🌐", image: "",
+      id: 25, name: "Cisco Certification", slug: "cisco-certification", categories: [6], icon: "🌐", image: "assets/images/courses/cisco-certification.jpg",
       description: "Cisco networking certification.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 26, name: "AutoCAD", slug: "autocad", categories: [5], icon: "📐", image: "",
+      id: 26, name: "AutoCAD", slug: "autocad", categories: [5], icon: "📐", image: "assets/images/courses/autocad.jpg",
       description: "AutoCAD 2D & 3D: Civil, Interior, Mechanical, Architectural, Electrical and more.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 27, name: "3D Animation", slug: "3d-animation", categories: [5], icon: "🎬", image: "",
+      id: 27, name: "3D Animation", slug: "3d-animation", categories: [5], icon: "🎬", image: "assets/images/courses/3d-animation.jpg",
       description: "3D animation and creative media.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 28, name: "B.Sc IT", slug: "bsc-it", categories: [7], icon: "🎓", image: "",
+      id: 28, name: "B.Sc IT", slug: "bsc-it", categories: [7], icon: "🎓", image: "assets/images/courses/bsc-it.jpg",
       description: "Academic course for B.Sc IT students.",
       fee: null, badge: "", popular: false
     },
     {
-      id: 29, name: "BCA", slug: "bca", categories: [7], icon: "🎓", image: "",
+      id: 29, name: "BCA", slug: "bca", categories: [7], icon: "🎓", image: "assets/images/courses/bca.jpg",
       description: "Academic course for BCA students.",
       fee: null, badge: "", popular: false
     }

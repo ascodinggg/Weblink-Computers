@@ -49,7 +49,8 @@
   --courseTagBg: var(--iconTileBg);
   --courseTagText: var(--secondaryBlue);
   --courseOldPriceColor: var(--mutedColor);
-  --courseCardIconSize: 3.25rem;
+  --courseCardImageRatio: 4 / 3;
+  --courseCardPlaceholderBg: linear-gradient(135deg, var(--iconTileBg), var(--cardBorderColor));
 }
 
 [data-theme="dark"] {
@@ -148,7 +149,7 @@
 .courseCard {
   display: flex;
   flex-direction: column;
-  padding: var(--spaceMd);
+  overflow: hidden;
   background: var(--cardBg);
   border: 1px solid var(--cardBorderColor);
   border-radius: var(--cardBorderRadius);
@@ -163,37 +164,29 @@
 
 /* the card is not clickable, so no pointer; only the link text reacts */
 
-.courseCardTop {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--spaceSm);
-  margin-bottom: 0.875rem;
+.courseCardTop { display: block; }
+
+.courseImage,
+.courseImagePlaceholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--courseCardImageRatio);
+  object-fit: cover;
 }
 
-.courseIcon,
-.courseImage {
-  flex: 0 0 auto;
-  width: var(--courseCardIconSize);
-  height: var(--courseCardIconSize);
-  border-radius: var(--iconTileBorderRadius);
-}
-
-.courseIcon {
+/* neutral tile shown while a course has no picture */
+.courseImagePlaceholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--iconTileBg);
-  font-size: 1.625rem;
+  background: var(--courseCardPlaceholderBg);
 }
 
-.courseImage { object-fit: cover; }
-
-.courseBadges {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.375rem;
+.courseImagePlaceholderLogo {
+  width: 30%;
+  height: auto;
+  border-radius: 50%;
+  opacity: 0.9;
 }
 
 .badge {
@@ -208,13 +201,6 @@
 .badgeOffer { background: var(--badgeOfferBg); color: var(--badgeOfferText); }
 .badgeGovt { background: var(--badgeGovtBg); color: var(--badgeGovtText); }
 
-.courseTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-bottom: 0.5rem;
-}
-
 .courseTag {
   padding: 0.1875rem 0.625rem;
   border-radius: var(--badgeBorderRadius);
@@ -225,48 +211,18 @@
 }
 
 .courseName {
-  margin-bottom: 0.375rem;
+  margin: 0;
+  padding: var(--spaceMd) var(--spaceMd) 0.375rem;
+  text-align: center;
   font-size: var(--cardHeadingFontSize);
   line-height: 1.25;
   color: var(--cardHeadingColor);
 }
 
-.courseText {
-  flex: 1 1 auto;
-  margin-bottom: 0.875rem;
-  font-size: 0.84375rem;
-  line-height: 1.5;
-  color: var(--cardTextColor);
-}
-
-.courseFoot {
+.courseMoreWrap {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--spaceSm);
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--cardBorderColor);
-}
-
-.courseFee { line-height: 1.1; }
-
-.courseFeeNow {
-  display: block;
-  font-size: 1.25rem;
-  font-weight: var(--fontWeightExtraBold);
-  color: var(--priceColor);
-}
-
-.courseFeeOld {
-  display: block;
-  font-size: 0.78125rem;
-  color: var(--courseOldPriceColor);
-}
-
-.courseFeeContact {
-  font-size: 0.90625rem;
-  font-weight: var(--fontWeightBold);
-  color: var(--cardTextColor);
+  justify-content: center;
+  padding: 0 var(--spaceMd) var(--spaceMd);
 }
 
 .courseMore {
